@@ -21,6 +21,5 @@ struct MovieListView: View {
 
 // MARK: - Preview
 #Preview {
-    MovieListView(viewModel: MovieListViewModel())
-        .environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
+    MovieListView(viewModel: .init())
 }

@@ -16,12 +16,7 @@ struct NavRootView: View {
     }
 
     var body: some View {
-        Group {
-            switch nav.route {
-            case .list:
-                MovieListView(viewModel: .init())
-            }
-        }
-        .environmentObject(nav)
+        ViewFactory.make(for: nav.route)
+            .environmentObject(nav)
     }
 }
