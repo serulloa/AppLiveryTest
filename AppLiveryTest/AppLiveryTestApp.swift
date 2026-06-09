@@ -14,7 +14,7 @@ struct AppLiveryTestApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            NavRootView(persistenceError: persistenceController.loadError)
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
         }
     }
