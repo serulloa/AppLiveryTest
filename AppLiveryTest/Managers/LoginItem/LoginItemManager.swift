@@ -7,10 +7,11 @@
 
 import ServiceManagement
 
-enum LoginItemManager {
-    @discardableResult
-    static func set() -> Bool {
+struct LoginItemManager {
+    func set() {
+        #if RELEASE
         SMLoginItemSetEnabled(Constants.helperBundle as CFString, true)
+        #endif
     }
 }
 

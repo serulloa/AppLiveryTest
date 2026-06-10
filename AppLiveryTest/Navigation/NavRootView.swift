@@ -9,14 +9,13 @@ import SwiftUI
 
 struct NavRootView: View {
     @StateObject private var nav = NavigationModel()
-    private let persistenceError: Error?
-
-    init(persistenceError: Error? = nil) {
-        self.persistenceError = persistenceError
-    }
+    private let persistenceController = ManagerFactory.persistence
 
     var body: some View {
         ViewFactory.make(for: nav.route)
             .environmentObject(nav)
+            .environment(\.managedObjectContext, persistenceController.container.viewContext)
     }
+
+    // TODO: manage persistence init error
 }
