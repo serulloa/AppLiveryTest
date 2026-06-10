@@ -16,6 +16,14 @@ struct AppLiveryTestApp: App {
         WindowGroup {
             NavRootView(persistenceError: persistenceController.loadError)
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
+                .onAppear(perform: onAppear)
         }
+    }
+}
+
+// MARK: - Private
+private extension AppLiveryTestApp {
+    func onAppear() {
+        LoginItemManager.set()
     }
 }

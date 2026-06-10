@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		F99798F42FD97F6400C59869 /* LauncherHelper.app in CopyFiles */ = {isa = PBXBuildFile; fileRef = F99798E32FD977D100C59869 /* LauncherHelper.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		F9548FB02FD8304C003B0B5A /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,12 +25,33 @@
 			remoteGlobalIDString = F9548F9C2FD8304A003B0B5A;
 			remoteInfo = AppLiveryTest;
 		};
+		F99798F12FD97F3700C59869 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F9548F952FD8304A003B0B5A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F99798E22FD977D100C59869;
+			remoteInfo = LauncherHelper;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		F99798F32FD97F4500C59869 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/Library/LoginItems;
+			dstSubfolderSpec = 1;
+			files = (
+				F99798F42FD97F6400C59869 /* LauncherHelper.app in CopyFiles */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		F9548F9D2FD8304A003B0B5A /* AppLiveryTest.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AppLiveryTest.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F9548FAF2FD8304C003B0B5A /* AppLiveryTestTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AppLiveryTestTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F9548FB92FD8304C003B0B5A /* AppLiveryTestUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AppLiveryTestUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F99798E32FD977D100C59869 /* LauncherHelper.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LauncherHelper.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -43,6 +68,11 @@
 		F9548FBC2FD8304C003B0B5A /* AppLiveryTestUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = AppLiveryTestUITests;
+			sourceTree = "<group>";
+		};
+		F99798E42FD977D100C59869 /* LauncherHelper */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LauncherHelper;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -69,6 +99,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F99798E02FD977D100C59869 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -78,6 +115,7 @@
 				F9548F9F2FD8304A003B0B5A /* AppLiveryTest */,
 				F9548FB22FD8304C003B0B5A /* AppLiveryTestTests */,
 				F9548FBC2FD8304C003B0B5A /* AppLiveryTestUITests */,
+				F99798E42FD977D100C59869 /* LauncherHelper */,
 				F9548F9E2FD8304A003B0B5A /* Products */,
 			);
 			sourceTree = "<group>";
@@ -88,6 +126,7 @@
 				F9548F9D2FD8304A003B0B5A /* AppLiveryTest.app */,
 				F9548FAF2FD8304C003B0B5A /* AppLiveryTestTests.xctest */,
 				F9548FB92FD8304C003B0B5A /* AppLiveryTestUITests.xctest */,
+				F99798E32FD977D100C59869 /* LauncherHelper.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -102,10 +141,12 @@
 				F9548F992FD8304A003B0B5A /* Sources */,
 				F9548F9A2FD8304A003B0B5A /* Frameworks */,
 				F9548F9B2FD8304A003B0B5A /* Resources */,
+				F99798F32FD97F4500C59869 /* CopyFiles */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				F99798F22FD97F3700C59869 /* PBXTargetDependency */,
 				F97E223F2FD86EA9007518C0 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
@@ -164,6 +205,28 @@
 			productReference = F9548FB92FD8304C003B0B5A /* AppLiveryTestUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		F99798E22FD977D100C59869 /* LauncherHelper */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F99798EB2FD977D300C59869 /* Build configuration list for PBXNativeTarget "LauncherHelper" */;
+			buildPhases = (
+				F99798DF2FD977D100C59869 /* Sources */,
+				F99798E02FD977D100C59869 /* Frameworks */,
+				F99798E12FD977D100C59869 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				F99798E42FD977D100C59869 /* LauncherHelper */,
+			);
+			name = LauncherHelper;
+			packageProductDependencies = (
+			);
+			productName = LauncherHelper;
+			productReference = F99798E32FD977D100C59869 /* LauncherHelper.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -184,6 +247,9 @@
 					F9548FB82FD8304C003B0B5A = {
 						CreatedOnToolsVersion = 26.5;
 						TestTargetID = F9548F9C2FD8304A003B0B5A;
+					};
+					F99798E22FD977D100C59869 = {
+						CreatedOnToolsVersion = 26.5;
 					};
 				};
 			};
@@ -207,6 +273,7 @@
 				F9548F9C2FD8304A003B0B5A /* AppLiveryTest */,
 				F9548FAE2FD8304C003B0B5A /* AppLiveryTestTests */,
 				F9548FB82FD8304C003B0B5A /* AppLiveryTestUITests */,
+				F99798E22FD977D100C59869 /* LauncherHelper */,
 			);
 		};
 /* End PBXProject section */
@@ -227,6 +294,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		F9548FB72FD8304C003B0B5A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F99798E12FD977D100C59869 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -257,6 +331,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F99798DF2FD977D100C59869 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -273,6 +354,11 @@
 		F97E223F2FD86EA9007518C0 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			productRef = F97E223E2FD86EA9007518C0 /* SwiftLintBuildToolPlugin */;
+		};
+		F99798F22FD97F3700C59869 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F99798E22FD977D100C59869 /* LauncherHelper */;
+			targetProxy = F99798F12FD97F3700C59869 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -403,6 +489,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = K3KWBN2J32;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
@@ -434,6 +521,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = K3KWBN2J32;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
@@ -533,6 +621,74 @@
 			};
 			name = Release;
 		};
+		F99798EC2FD977D300C59869 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = K3KWBN2J32;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSBackgroundOnly = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = sulloa.AppLiveryTest.LauncherHelper;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F99798ED2FD977D300C59869 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = K3KWBN2J32;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSBackgroundOnly = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = sulloa.AppLiveryTest.LauncherHelper;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -568,6 +724,15 @@
 			buildConfigurations = (
 				F9548FCA2FD8304C003B0B5A /* Debug */,
 				F9548FCB2FD8304C003B0B5A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F99798EB2FD977D300C59869 /* Build configuration list for PBXNativeTarget "LauncherHelper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F99798EC2FD977D300C59869 /* Debug */,
+				F99798ED2FD977D300C59869 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
