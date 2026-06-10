@@ -11,4 +11,5 @@ enum APIError: Error {
     case fetchFailed
     case invalidStatusCode(Int)
     case decoding
+    case encoding
 }

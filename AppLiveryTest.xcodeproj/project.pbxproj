@@ -29,9 +29,22 @@
 		F9548FB92FD8304C003B0B5A /* AppLiveryTestUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AppLiveryTestUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		F939ECB82FDA110E00F9380C /* Exceptions for "AppLiveryTest" folder in "AppLiveryTest" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = F9548F9C2FD8304A003B0B5A /* AppLiveryTest */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		F9548F9F2FD8304A003B0B5A /* AppLiveryTest */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				F939ECB82FDA110E00F9380C /* Exceptions for "AppLiveryTest" folder in "AppLiveryTest" target */,
+			);
 			path = AppLiveryTest;
 			sourceTree = "<group>";
 		};
@@ -397,6 +410,8 @@
 		};
 		F9548FC42FD8304C003B0B5A /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = F9548F9F2FD8304A003B0B5A /* AppLiveryTest */;
+			baseConfigurationReferenceRelativePath = Secret/Secrets.xcconfig;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -418,6 +433,7 @@
 				ENABLE_RESOURCE_ACCESS_USB = NO;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AppLiveryTest/Info.plist;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -439,6 +455,8 @@
 		};
 		F9548FC52FD8304C003B0B5A /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = F9548F9F2FD8304A003B0B5A /* AppLiveryTest */;
+			baseConfigurationReferenceRelativePath = Secret/Secrets.xcconfig;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -460,6 +478,7 @@
 				ENABLE_RESOURCE_ACCESS_USB = NO;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AppLiveryTest/Info.plist;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

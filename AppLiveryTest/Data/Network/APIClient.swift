@@ -12,9 +12,9 @@ struct APIClient {
 
     func request<Response: Decodable>(_ request: APIRequest) async throws -> Response {
         let urlRequest = try buildURLRequest(from: request)
-
         let data: Data
         let response: URLResponse
+
         do {
             (data, response) = try await session.data(for: urlRequest)
         } catch {
@@ -35,8 +35,11 @@ struct APIClient {
             throw APIError.decoding
         }
     }
+}
 
-    private func buildURLRequest(from request: APIRequest) throws -> URLRequest {
+// MARK: - URLRequest builder
+private extension APIClient {
+    func buildURLRequest(from request: APIRequest) throws -> URLRequest {
         guard let url = URL(string: APIConstants.baseURL),
               var components = URLComponents(
                 url: url.appendingPathComponent(request.path),
@@ -55,10 +58,24 @@ struct APIClient {
 
         var urlRequest = URLRequest(url: url)
         urlRequest.httpMethod = request.method.rawValue
-        urlRequest.httpBody = request.body
-        request.headers.forEach { key, value in
-            urlRequest.setValue(value, forHTTPHeaderField: key)
+
+        if let body = request.body {
+            do {
+                urlRequest.httpBody = try JSONEncoder().encode(body)
+            } catch {
+                throw APIError.encoding
+            }
         }
+
+        urlRequest.setValue(
+            APIConstants.HeaderValue.applicationJson,
+            forHTTPHeaderField: APIConstants.HeaderKey.accept
+        )
+
+        urlRequest.setValue(
+            Secrets.tmdbAPIKey,
+            forHTTPHeaderField: APIConstants.HeaderKey.authorization
+        )
 
         return urlRequest
     }
