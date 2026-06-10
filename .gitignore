@@ -1,5 +1,6 @@
 # Xcode
 xcshareddata
+xcuserdata
 
 # macOS
 .DS_Store
