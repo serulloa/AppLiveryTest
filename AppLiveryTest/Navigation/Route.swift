@@ -7,4 +7,5 @@
 
 enum Route {
     case list
+    case detail(id: String)
 }

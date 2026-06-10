@@ -9,14 +9,11 @@ import AppKit
 import SwiftUI
 
 class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
-    private let loginItemManager = ManagerFactory.loginItem
-
     private var statusItem: NSStatusItem?
     private var window: NSWindow?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         statusItemSetup()
-        loginItemManager.set()
     }
 }
 

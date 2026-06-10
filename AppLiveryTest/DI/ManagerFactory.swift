@@ -7,5 +7,4 @@
 
 enum ManagerFactory {
     static var persistence: PersistenceController { .shared }
-    static var loginItem: LoginItemManager { .init() }
 }

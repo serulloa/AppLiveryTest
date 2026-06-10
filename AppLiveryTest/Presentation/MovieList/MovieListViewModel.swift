@@ -7,4 +7,6 @@
 
 import Combine
 
-class MovieListViewModel: ObservableObject {}
+class MovieListViewModel: ObservableObject {
+    @Published private(set) var movies: [Movie] = [.mock, .mock, .mock, .mock]
+}

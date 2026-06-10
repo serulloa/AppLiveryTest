@@ -13,6 +13,8 @@ enum ViewFactory {
         switch route {
         case .list:
             MovieListView(viewModel: ViewModelFactory.movieList)
+        case let .detail(id):
+            Text("hola mundo")
         }
     }
 }
