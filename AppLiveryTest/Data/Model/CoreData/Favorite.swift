@@ -1,13 +1,27 @@
 //
-//  Favorite+Extension.swift
+//  Favorite.swift
 //  AppLiveryTest
 //
 //  Created by Sergio Ulloa López on 11/06/2026.
 //
 
-import Foundation
+import CoreData
 
-extension Favorite {
+@objc(Favorite)
+nonisolated final class Favorite: NSManagedObject {
+    @nonobjc static func fetchRequest() -> NSFetchRequest<Favorite> {
+        NSFetchRequest<Favorite>(entityName: "Favorite")
+    }
+
+    @NSManaged var id: String?
+    @NSManaged var title: String?
+    @NSManaged var overview: String?
+    @NSManaged var rating: Double
+    @NSManaged var releaseDate: Date?
+    @NSManaged var backdropURL: String?
+    @NSManaged var imageURL: String?
+    @NSManaged var voteCount: Int64
+
     func update(with movie: Movie) {
         self.id = movie.id
         self.title = movie.title
