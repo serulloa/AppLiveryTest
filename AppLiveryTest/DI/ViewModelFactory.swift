@@ -6,6 +6,21 @@
 //
 
 enum ViewModelFactory {
-    static var movieList: MovieListViewModel { .init(fetchPopularMoviesUseCase: UseCaseFactory.fetchPopularMovies) }
-    static func movieDetail(movie: Movie) -> MovieDetailViewModel { .init(movie: movie) }
+    static var movieList: MovieListViewModel {
+        .init(
+            fetchPopularMoviesUseCase: UseCaseFactory.fetchPopularMovies,
+            favoritesManager: ManagerFactory.favorites
+        )
+    }
+
+    static func movieDetail(movie: Movie) -> MovieDetailViewModel {
+        .init(
+            movie: movie,
+            favoritesManager: ManagerFactory.favorites
+        )
+    }
+
+    static var favoriteList: FavoriteListViewModel {
+        .init(favoritesManager: ManagerFactory.favorites)
+    }
 }

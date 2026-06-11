@@ -8,4 +8,5 @@
 enum Route {
     case list
     case detail(movie: Movie)
+    case favorites
 }

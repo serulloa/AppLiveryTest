@@ -9,6 +9,8 @@ import SwiftUI
 
 struct MovieCard: View {
     let movie: Movie
+    let isFavorite: Bool
+    let onFavorite: () -> Void
 
     var body: some View {
         HStack(alignment: .top, spacing: Constants.spacing) {
@@ -29,6 +31,16 @@ struct MovieCard: View {
                 Text(movie.overview)
                     .foregroundStyle(.tertiary)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            Button {
+                onFavorite()
+            } label: {
+                Image(systemName: isFavorite ? "heart.fill" : "heart")
+                    .imageScale(.large)
+                    .foregroundStyle(isFavorite ? .red : .primary)
+            }
+            .buttonStyle(.plain)
         }
     }
 }
@@ -43,5 +55,7 @@ private extension MovieCard {
 
 // MARK: - Preview
 #Preview {
-    MovieCard(movie: .mock)
+    MovieCard(movie: .mock, isFavorite: .random()) {
+        print("on favorite")
+    }
 }

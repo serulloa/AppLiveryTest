@@ -7,4 +7,5 @@
 
 enum RepositoryFactory {
     static var movie: MovieRepository { MovieRepositoryImpl(datasource: DatasourceFactory.movie) }
+    static var favorite: FavoriteRepository { FavoriteRepositoryImpl(datasource: DatasourceFactory.favorite) }
 }

@@ -6,5 +6,5 @@
 //
 
 enum ManagerFactory {
-    static var persistence: PersistenceController { .shared }
+    static let favorites = FavoritesManager(repository: RepositoryFactory.favorite)
 }

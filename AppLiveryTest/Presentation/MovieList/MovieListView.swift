@@ -17,14 +17,15 @@ struct MovieListView: View {
 
     var body: some View {
         content
-            .task {
-                await viewModel.load()
-            }
+            .task { await viewModel.load() }
             .alert("common.error.title", isPresented: $viewModel.showAlert) {
                 Button("common.error.button") {
                     Task { await viewModel.load() }
                 }
 
+                Button("common.cancel") {}
+            }
+            .alert("common.error.title", isPresented: $viewModel.showFavoriteAlert) {
                 Button("common.cancel") {}
             }
     }
@@ -34,8 +35,16 @@ struct MovieListView: View {
 private extension MovieListView {
     @ViewBuilder private var content: some View {
         VStack {
-            TextField("common.filterByTitle", text: $viewModel.query)
-                .padding([.horizontal, .top])
+            HStack {
+                TextField("common.filterByTitle", text: $viewModel.query)
+
+                Button {
+                    nav.showFavoriteList()
+                } label: {
+                    Text("common.favorites")
+                }
+            }
+            .padding([.horizontal, .top])
 
             Group {
                 switch viewModel.state {
@@ -58,11 +67,14 @@ private extension MovieListView {
                     Button {
                         nav.showDetail(for: movie)
                     } label: {
-                        MovieCard(movie: movie)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .contentShape(.rect)
+                        MovieCard(movie: movie, isFavorite: viewModel.isFavorite(movie)) {
+                            Task { await viewModel.toggleFavorite(movie: movie) }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(.rect)
                     }
                     .buttonStyle(.plain)
+                    .padding(.vertical)
                 }
 
                 if viewModel.shouldShowLoadMore {
@@ -101,6 +113,9 @@ private extension MovieListView {
 
 // MARK: - Preview
 #Preview {
-    MovieListView(viewModel: .init(fetchPopularMoviesUseCase: FetchPopularMoviewUseCaseMock()))
-        .environmentObject(NavigationModel())
+    MovieListView(viewModel: .init(
+        fetchPopularMoviesUseCase: FetchPopularMoviewUseCaseMock(),
+        favoritesManager: FavoritesManager(repository: FavoritesRepositoryMock()))
+    )
+    .environmentObject(NavigationModel())
 }

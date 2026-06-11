@@ -19,12 +19,24 @@ struct MovieDetailView: View {
         ScrollView(.vertical) {
             LazyVStack {
                 VStack(alignment: .leading) {
-                    Button {
-                        nav.back()
-                    } label: {
-                        HStack {
-                            Image(systemName: "chevron.left")
-                            Text("common.back")
+                    HStack {
+                        Button {
+                            nav.back()
+                        } label: {
+                            HStack {
+                                Image(systemName: "chevron.left")
+                                Text("common.back")
+                            }
+                        }
+
+                        Spacer()
+
+                        Button {
+                            Task { await viewModel.onTapFavorite() }
+                        } label: {
+                            Image(systemName: viewModel.isFavorite ? "heart.fill" : "heart")
+                                .imageScale(.large)
+                                .foregroundStyle(viewModel.isFavorite ? .red : .primary)
                         }
                     }
 
@@ -82,11 +94,17 @@ struct MovieDetailView: View {
                 .padding()
             }
         }
+        .alert("common.error.title", isPresented: $viewModel.showAlert) {
+            Button("common.cancel") {}
+        }
     }
 }
 
 // MARK: - Preview
 #Preview {
-    MovieDetailView(viewModel: .init(movie: .mock))
-        .environmentObject(NavigationModel())
+    MovieDetailView(viewModel: .init(
+        movie: .mock,
+        favoritesManager: FavoritesManager(repository: FavoritesRepositoryMock())
+    ))
+    .environmentObject(NavigationModel())
 }

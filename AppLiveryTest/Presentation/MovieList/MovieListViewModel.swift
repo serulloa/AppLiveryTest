@@ -8,13 +8,18 @@
 import Combine
 import Foundation
 
+@MainActor
 class MovieListViewModel: ObservableObject {
     @Published private(set) var filteredMovies: [Movie] = []
     @Published private(set) var state = State.loading
+    @Published private(set) var favoriteIds: Set<String> = []
     @Published var showAlert = false
+    @Published var showFavoriteAlert = false
     private var currentPage = 1
     private var totalPages = 0
+    private var cancellables = Set<AnyCancellable>()
     private let fetchPopularMoviesUseCase: FetchPopularMoviesUseCase
+    private let favoritesManager: FavoritesManager
 
     @Published var query = "" {
         didSet {
@@ -36,28 +41,46 @@ class MovieListViewModel: ObservableObject {
         currentPage < totalPages
     }
 
-    init(fetchPopularMoviesUseCase: FetchPopularMoviesUseCase) {
+    init(fetchPopularMoviesUseCase: FetchPopularMoviesUseCase, favoritesManager: FavoritesManager) {
         self.fetchPopularMoviesUseCase = fetchPopularMoviesUseCase
+        self.favoritesManager = favoritesManager
+
+        favoritesManager.$ids.sink { [weak self] ids in
+            self?.favoriteIds = ids
+        }
+        .store(in: &cancellables)
     }
 
-    @MainActor
     func load() async {
         state = .loading
-        movies = await getMovies(page: currentPage)
+        movies = await getMovies()
         state = movies.isEmpty ? .noData : .loaded
     }
 
-    @MainActor
     func loadMore() async {
         currentPage += 1
-        movies += await getMovies(page: currentPage)
+        movies += await getMovies()
+    }
+}
+
+// MARK: - Favorites
+extension MovieListViewModel {
+    func toggleFavorite(movie: Movie) async {
+        do {
+            try await favoritesManager.toggle(movie)
+        } catch {
+            showFavoriteAlert = true
+        }
+    }
+
+    func isFavorite(_ movie: Movie) -> Bool {
+        favoritesManager.ids.contains(movie.id)
     }
 }
 
 // MARK: - Private
 private extension MovieListViewModel {
-    @MainActor
-    func getMovies(page: Int) async -> [Movie] {
+    func getMovies() async -> [Movie] {
         do {
             let result = try await fetchPopularMoviesUseCase.execute(page: currentPage)
             totalPages = result.1
@@ -69,7 +92,6 @@ private extension MovieListViewModel {
         }
     }
 
-    @MainActor
     func filterMovies() {
         let queryTrimmed = query.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
 

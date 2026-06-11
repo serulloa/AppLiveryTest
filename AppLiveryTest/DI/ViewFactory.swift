@@ -15,6 +15,8 @@ enum ViewFactory {
             MovieListView(viewModel: ViewModelFactory.movieList)
         case let .detail(movie):
             MovieDetailView(viewModel: ViewModelFactory.movieDetail(movie: movie))
+        case .favorites:
+            FavoriteListView(viewModel: ViewModelFactory.favoriteList)
         }
     }
 }

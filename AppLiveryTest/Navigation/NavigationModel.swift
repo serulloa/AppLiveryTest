@@ -18,4 +18,8 @@ final class NavigationModel: ObservableObject {
     func back() {
         route = .list
     }
+
+    func showFavoriteList() {
+        route = .favorites
+    }
 }
