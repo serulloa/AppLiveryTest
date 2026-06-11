@@ -1,0 +1,8 @@
+#!/bin/bash
+PLIST="/Library/LaunchAgents/sulloa.AppLiveryTest.keepalive.plist"
+LABEL="sulloa.AppLiveryTest.keepalive"
+USER_UID=$(id -u "$(stat -f%Su /dev/console)")
+
+launchctl bootout "gui/$USER_UID/$LABEL" 2>/dev/null || true
+launchctl bootstrap "gui/$USER_UID" "$PLIST"
+exit 0
