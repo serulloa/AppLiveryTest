@@ -17,6 +17,7 @@ class FavoritesManager: ObservableObject {
         }
     }
 
+    private var pendingIds = Set<String>()
     private let repository: FavoriteRepository
 
     init(repository: FavoriteRepository) {
@@ -29,12 +30,16 @@ class FavoritesManager: ObservableObject {
     }
 
     func toggle(_ movie: Movie) async throws {
+        guard !pendingIds.contains(movie.id) else { return }
+        pendingIds.insert(movie.id)
+        defer { pendingIds.remove(movie.id) }
+
         if ids.contains(movie.id) {
-            favorites.removeAll { $0.id == movie.id }
             try await repository.remove(id: movie.id)
+            favorites.removeAll { $0.id == movie.id }
         } else {
-            favorites.append(movie)
             try await repository.add(movie)
+            favorites.append(movie)
         }
     }
 }
