@@ -33,38 +33,51 @@ struct MovieListView: View {
 // MARK: - Views
 private extension MovieListView {
     @ViewBuilder private var content: some View {
-        switch viewModel.state {
-        case .loading:
-            ProgressView()
-        case .loaded:
-            list
-        case .noData:
-            empty
+        VStack {
+            TextField("common.filterByTitle", text: $viewModel.query)
+                .padding([.horizontal, .top])
+
+            Group {
+                switch viewModel.state {
+                case .loading:
+                    ProgressView()
+                case .loaded:
+                    list
+                case .noData:
+                    empty
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
 
-    private var list: some View {
-        List {
-            ForEach(viewModel.movies) { movie in
-                Button {
-                    nav.showDetail(for: movie)
-                } label: {
-                    MovieCard(movie: movie)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .contentShape(.rect)
-                }
-                .buttonStyle(.plain)
-            }
-
-            if viewModel.hasMorePages {
-                Text("common.loadMore")
-                    .padding()
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .foregroundStyle(.tertiary)
-                    .task {
-                        await viewModel.loadMore()
+    @ViewBuilder private var list: some View {
+        if !viewModel.filteredMovies.isEmpty {
+            List {
+                ForEach(viewModel.filteredMovies) { movie in
+                    Button {
+                        nav.showDetail(for: movie)
+                    } label: {
+                        MovieCard(movie: movie)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(.rect)
                     }
+                    .buttonStyle(.plain)
+                }
+
+                if viewModel.shouldShowLoadMore {
+                    Text("common.loadMore")
+                        .padding()
+                        .frame(maxWidth: .infinity, alignment: .center)
+                        .foregroundStyle(.tertiary)
+                        .task {
+                            await viewModel.loadMore()
+                        }
+                }
             }
+        } else {
+            Text("common.noResults")
+                .foregroundStyle(.tertiary)
         }
     }
 

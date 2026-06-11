@@ -6,18 +6,33 @@
 //
 
 import Combine
+import Foundation
 
 class MovieListViewModel: ObservableObject {
-    @Published private(set) var movies: [Movie] = []
+    @Published private(set) var filteredMovies: [Movie] = []
     @Published private(set) var state = State.loading
     @Published var showAlert = false
-
     private var currentPage = 1
     private var totalPages = 0
-
     private let fetchPopularMoviesUseCase: FetchPopularMoviesUseCase
 
-    var hasMorePages: Bool {
+    @Published var query = "" {
+        didSet {
+            filterMovies()
+        }
+    }
+
+    var shouldShowLoadMore: Bool {
+        hasMorePages && query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    private var movies: [Movie] = [] {
+        didSet {
+            filterMovies()
+        }
+    }
+
+    private var hasMorePages: Bool {
         currentPage < totalPages
     }
 
@@ -51,6 +66,17 @@ private extension MovieListViewModel {
         } catch {
             showAlert = true
             return []
+        }
+    }
+
+    @MainActor
+    func filterMovies() {
+        let queryTrimmed = query.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
+
+        if queryTrimmed.isEmpty {
+            filteredMovies = movies
+        } else {
+            filteredMovies = movies.filter { $0.title.lowercased().contains(queryTrimmed) }
         }
     }
 }
