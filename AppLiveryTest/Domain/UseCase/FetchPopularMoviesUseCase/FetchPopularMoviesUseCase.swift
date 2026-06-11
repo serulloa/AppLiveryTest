@@ -6,12 +6,12 @@
 //
 
 protocol FetchPopularMoviesUseCase {
-    func execute(page: Int) async throws -> [Movie]
+    func execute(page: Int) async throws -> ([Movie], Int)
 }
 
 // MARK: - Preview
 struct FetchPopularMoviewUseCaseMock: FetchPopularMoviesUseCase {
-    func execute(page: Int) async throws -> [Movie] {
-        [.mock, .mock, .mock]
+    func execute(page: Int) async throws -> ([Movie], Int) {
+        ([.mock, .mock, .mock, .mock], 2)
     }
 }

@@ -28,26 +28,51 @@ struct MovieListView: View {
                 Button("common.cancel") {}
             }
     }
+}
 
+// MARK: - Views
+private extension MovieListView {
     @ViewBuilder private var content: some View {
         switch viewModel.state {
         case .loading:
             ProgressView()
         case .loaded:
-            List(viewModel.movies) { movie in
+            list
+        case .noData:
+            empty
+        }
+    }
+
+    private var list: some View {
+        List {
+            ForEach(viewModel.movies) { movie in
                 Button {
-                    nav.showDetail(for: movie.id)
+                    nav.showDetail(for: movie)
                 } label: {
                     MovieCard(movie: movie)
                         .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(.rect)
                 }
+                .buttonStyle(.plain)
             }
-        case .noData:
-            VStack {
-                Text("common.error.title")
-                Button("common.error.button") {
-                    Task { await viewModel.load() }
-                }
+
+            if viewModel.hasMorePages {
+                Text("common.loadMore")
+                    .padding()
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .foregroundStyle(.tertiary)
+                    .task {
+                        await viewModel.loadMore()
+                    }
+            }
+        }
+    }
+
+    private var empty: some View {
+        VStack {
+            Text("common.error.title")
+            Button("common.error.button") {
+                Task { await viewModel.load() }
             }
         }
     }

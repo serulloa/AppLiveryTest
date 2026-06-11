@@ -28,3 +28,10 @@ extension APIConstants {
     static let posterSize = "w154"
     static let backdropSize = "w1280"
 }
+
+// MARK: - Query Params
+extension APIConstants {
+    enum QueryParamKey {
+        static let page = "page"
+    }
+}

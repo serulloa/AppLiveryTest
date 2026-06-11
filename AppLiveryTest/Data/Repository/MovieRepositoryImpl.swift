@@ -12,7 +12,7 @@ struct MovieRepositoryImpl: MovieRepository {
         self.datasource = datasource
     }
 
-    func fetchPopularMovies(page: Int) async throws -> [Movie] {
+    func fetchPopularMovies(page: Int) async throws -> ([Movie], Int) {
         do {
             let response = try await datasource.fetchPopularMovies(page: page)
             return response.toDomain()

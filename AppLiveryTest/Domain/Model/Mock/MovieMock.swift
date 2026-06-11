@@ -14,7 +14,10 @@ extension Movie {
             title: "title",
             overview: "overview",
             rating: 7.8,
-            image: URL(string: "https://placecats.com/200/300")
+            voteCount: 123,
+            releaseDate: .now,
+            image: URL(string: "https://placecats.com/200/300"),
+            backdrop: URL(string: "https://placecats.com/600/400")
         )
     }
 }

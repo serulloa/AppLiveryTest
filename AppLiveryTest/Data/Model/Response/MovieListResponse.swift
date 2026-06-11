@@ -19,7 +19,7 @@ struct MovieListResponse: Decodable {
 }
 
 extension MovieListResponse {
-    func toDomain() -> [Movie] {
-        results?.map { $0.toDomain() } ?? []
+    func toDomain() -> ([Movie], Int) {
+        (results?.map { $0.toDomain() } ?? [], totalPages ?? 0)
     }
 }

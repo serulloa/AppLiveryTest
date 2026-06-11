@@ -6,5 +6,5 @@
 //
 
 protocol MovieRepository {
-    func fetchPopularMovies(page: Int) async throws -> [Movie]
+    func fetchPopularMovies(page: Int) async throws -> ([Movie], Int)
 }

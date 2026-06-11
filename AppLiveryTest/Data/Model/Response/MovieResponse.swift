@@ -43,7 +43,10 @@ extension MovieResponse {
             title: title ?? "",
             overview: overview ?? "",
             rating: voteAverage ?? 0,
-            image: URL.makeImageURL(for: posterPath ?? "", sizeComponent: APIConstants.posterSize)
+            voteCount: voteCount ?? 0,
+            releaseDate: Date.dateFromAPI(string: releaseDate ?? "") ?? .now,
+            image: URL.makeImageURL(for: posterPath ?? "", sizeComponent: APIConstants.posterSize),
+            backdrop: URL.makeImageURL(for: backdropPath ?? "", sizeComponent: APIConstants.backdropSize)
         )
     }
 }

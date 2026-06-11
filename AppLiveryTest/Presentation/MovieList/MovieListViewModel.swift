@@ -12,7 +12,14 @@ class MovieListViewModel: ObservableObject {
     @Published private(set) var state = State.loading
     @Published var showAlert = false
 
+    private var currentPage = 1
+    private var totalPages = 0
+
     private let fetchPopularMoviesUseCase: FetchPopularMoviesUseCase
+
+    var hasMorePages: Bool {
+        currentPage < totalPages
+    }
 
     init(fetchPopularMoviesUseCase: FetchPopularMoviesUseCase) {
         self.fetchPopularMoviesUseCase = fetchPopularMoviesUseCase
@@ -21,14 +28,30 @@ class MovieListViewModel: ObservableObject {
     @MainActor
     func load() async {
         state = .loading
+        movies = await getMovies(page: currentPage)
+        state = movies.isEmpty ? .noData : .loaded
+    }
 
+    @MainActor
+    func loadMore() async {
+        currentPage += 1
+        movies += await getMovies(page: currentPage)
+    }
+}
+
+// MARK: - Private
+private extension MovieListViewModel {
+    @MainActor
+    func getMovies(page: Int) async -> [Movie] {
         do {
-            movies = try await fetchPopularMoviesUseCase.execute(page: 1)
+            let result = try await fetchPopularMoviesUseCase.execute(page: currentPage)
+            totalPages = result.1
+            return result.0
+
         } catch {
             showAlert = true
+            return []
         }
-
-        state = movies.isEmpty ? .noData : .loaded
     }
 }
 

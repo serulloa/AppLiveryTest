@@ -12,6 +12,9 @@ struct Movie: Identifiable {
     let title: String
     let overview: String
     let rating: Double
+    let voteCount: Int
+    let releaseDate: Date
 
     let image: URL?
+    let backdrop: URL?
 }

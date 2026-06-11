@@ -12,7 +12,7 @@ struct FetchPopularMoviesUseCaseImpl: FetchPopularMoviesUseCase {
         self.repository = repository
     }
 
-    func execute(page: Int) async throws -> [Movie] {
+    func execute(page: Int) async throws -> ([Movie], Int) {
         try await repository.fetchPopularMovies(page: page)
     }
 }
