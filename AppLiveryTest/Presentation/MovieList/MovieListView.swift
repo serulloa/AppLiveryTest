@@ -16,12 +16,38 @@ struct MovieListView: View {
     }
 
     var body: some View {
-        List(viewModel.movies) { movie in
-            Button {
-                nav.showDetail(for: movie.id)
-            } label: {
-                MovieCard(movie: movie)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+        content
+            .task {
+                await viewModel.load()
+            }
+            .alert("common.error.title", isPresented: $viewModel.showAlert) {
+                Button("common.error.button") {
+                    Task { await viewModel.load() }
+                }
+
+                Button("common.cancel") {}
+            }
+    }
+
+    @ViewBuilder private var content: some View {
+        switch viewModel.state {
+        case .loading:
+            ProgressView()
+        case .loaded:
+            List(viewModel.movies) { movie in
+                Button {
+                    nav.showDetail(for: movie.id)
+                } label: {
+                    MovieCard(movie: movie)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+        case .noData:
+            VStack {
+                Text("common.error.title")
+                Button("common.error.button") {
+                    Task { await viewModel.load() }
+                }
             }
         }
     }
@@ -37,6 +63,6 @@ private extension MovieListView {
 
 // MARK: - Preview
 #Preview {
-    MovieListView(viewModel: .init())
+    MovieListView(viewModel: .init(fetchPopularMoviesUseCase: FetchPopularMoviewUseCaseMock()))
         .environmentObject(NavigationModel())
 }

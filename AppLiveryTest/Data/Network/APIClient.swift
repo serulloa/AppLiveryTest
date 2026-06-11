@@ -73,7 +73,7 @@ private extension APIClient {
         )
 
         urlRequest.setValue(
-            Secrets.tmdbAPIKey,
+            String(format: APIConstants.HeaderValue.bearer, Secrets.tmdbAPIKey),
             forHTTPHeaderField: APIConstants.HeaderKey.authorization
         )
 

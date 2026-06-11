@@ -13,6 +13,7 @@ struct NavRootView: View {
 
     var body: some View {
         ViewFactory.make(for: nav.route)
+            .frame(minWidth: 800, minHeight: 600)
             .environmentObject(nav)
             .environment(\.managedObjectContext, persistenceController.container.viewContext)
     }

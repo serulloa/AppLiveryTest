@@ -18,5 +18,13 @@ extension APIConstants {
 
     enum HeaderValue {
         static let applicationJson = "application/json"
+        static let bearer = "Bearer %@"
     }
+}
+
+// MARK: - Images
+extension APIConstants {
+    static let imageBaseURL = "https://image.tmdb.org/t/p"
+    static let posterSize = "w154"
+    static let backdropSize = "w1280"
 }

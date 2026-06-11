@@ -6,5 +6,5 @@
 //
 
 enum ViewModelFactory {
-    static var movieList: MovieListViewModel { .init() }
+    static var movieList: MovieListViewModel { .init(fetchPopularMoviesUseCase: UseCaseFactory.fetchPopularMovies) }
 }
